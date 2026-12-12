@@ -1,0 +1,379 @@
+// AyuGram
+"Ayu.SupportSection" = "Dukungan";
+"Ayu.SupportChannel" = "Kanal pembaruan";
+"Ayu.SupportDeveloper" = "Hubungi pengembang";
+"Ayu.SessionLog" = "OgluGram log";
+"Ayu.SessionLogEmpty" = "The log is empty so far.";
+"Ayu.SecuritySection" = "Security";
+"Ayu.BuildStatus" = "Build";
+"Ayu.BuildOfficial" = "Official";
+"Ayu.BuildModified" = "Modified";
+"Ayu.BuildChecking" = "Checking…";
+"Ayu.BuildUnknown" = "Not verified";
+"Ayu.BuildInfoOfficial" = "This is the official OgluGram build from @ayugramiosupdates.";
+"Ayu.BuildInfoModified" = "This build differs from the official one, so anyone could have changed it. Download OgluGram only from @ayugramiosupdates and never sign in to someone else's Apple ID.";
+"Ayu.BuildInfoUnknown" = "The build could not be verified yet. It is checked again on the next launch.";
+"Ayu.BuildDetails" = "Build: %@\nInstalled via: %@\nCertificate: %@\nTeam ID: %@";
+"Ayu.SourceSideload" = "Own certificate (SideStore)";
+"Ayu.SourceEnterprise" = "Enterprise certificate";
+"Ayu.ReportScam" = "Report a scam";
+"Ayu.ReportScamInfo" = "Write the scammer's username or link and how they offered OgluGram to you. The report is anonymous.";
+"Ayu.ReportScamSent" = "Thanks! The report has been sent.";
+"Ayu.ReportScamFailed" = "Could not send the report. Try again later.";
+"Ayu.AnonymousStats" = "Anonymous statistics";
+"Ayu.AnonymousStatsInfo" = "Once a day OgluGram sends its build number, how it was installed and the country, plus the signing certificate for modified or third-party copies. Your account ID is sent only as a one-way hash, so it can be matched only against a scammer someone reported. Your phone number and chats are never sent. This helps find scam copies of OgluGram and scammers.";
+"Ayu.ScamTitle" = "Scam copy of OgluGram";
+"Ayu.ScamText" = "This copy of OgluGram is spread by scammers, for example through someone else's Apple ID. Sign out of that Apple ID in iPhone Settings, delete this app and download OgluGram only from @ayugramiosupdates.";
+"Ayu.ScamChannel" = "Official channel";
+"Ayu.Block.Developer" = "Message the developer";
+"Ayu.CheckUpdates" = "Periksa pembaruan";
+"Ayu.UpToDate" = "Anda memakai versi terbaru.";
+"Ayu.UpdateAvailable" = "Pembaruan tersedia";
+"Ayu.UpdateAvailableInfo" = "Versi %@ telah rilis. Buka kanal untuk mengunduhnya.";
+"Ayu.UpdateIgnore" = "Abaikan";
+"Ayu.UpdateOpen" = "Perbarui";
+"Ayu.UpdateNoticeTitle" = "Available update! 🆕";
+"Ayu.UpdateNoticeText" = "Tap to update";
+"Ayu.UpdateQuestion" = "Update OgluGram?";
+"Ayu.UpdateQuestionInfo" = "Version %@ will be downloaded and installed.";
+"Ayu.LiveContainerUpdate" = "Untuk memperbarui, buka OgluGram dalam mode Multitask (tekan lama aplikasi di dalam LiveContainer) lalu coba lagi.";
+"Ayu.NotificationsSection" = "Notifikasi";
+"Ayu.BarkSetUp" = "Atur Notifikasi Bark";
+"Ayu.BarkConnected" = "Notifikasi Bark: Aktif";
+"Ayu.BarkFooter" = "Aplikasi yang dipasang lewat sideload tidak menerima notifikasi dari Apple. Pasang Bark dari App Store, salin kunci Anda di sana lalu tempel di sini. Pesan baru akan datang melalui relai OgluGram sebagai notifikasi Bark.";
+"Ayu.BarkPrompt" = "Tempel kunci Bark atau tautan dari aplikasi Bark. Biarkan kosong untuk mematikan notifikasi.";
+"Ayu.BarkEnabled" = "Selesai. Pesan baru akan datang sebagai notifikasi Bark saat OgluGram tertutup.";
+"Ayu.BarkDisabled" = "Notifikasi Bark nonaktif.";
+"Ayu.BarkInvalid" = "Ini bukan kunci Bark. Salin kunci atau tautan dari aplikasi Bark.";
+"Ayu.BarkFailed" = "Telegram tidak menerima langganan: %@";
+"Ayu.BarkFixTitle" = "Perbaiki notifikasi";
+"Ayu.BarkFixInstall" = "Pasang Bark dari App Store";
+"Ayu.BarkFixConnect" = "Hubungkan Bark untuk menerima notifikasi";
+"Ayu.BarkEnterKey" = "Masukkan kunci";
+"Ayu.BarkHowTo" = "1. Pasang Bark dari App Store lalu buka.\n2. Salin alamat https://api.day.app/… dari layar utamanya.\n3. Kembali ke sini, ketuk “Masukkan kunci” dan tempel.";
+"Ayu.ExportChat" = "Ekspor Obrolan";
+"Ayu.ExportChatMedia" = "Seluruh obrolan disimpan sebagai arsip yang dapat diimpor Telegram. Sertakan foto, video, pesan suara, dan file? Mengunduhnya bisa memakan waktu lama.";
+"Ayu.ExportChatWithMedia" = "Dengan Media";
+"Ayu.ExportChatTextOnly" = "Hanya Teks";
+"Ayu.ExportChatLoading" = "Memuat pesan: %@";
+"Ayu.ExportChatDownloading" = "Mengunduh media: %@";
+"Ayu.ExportChatSaving" = "Membuat arsip…";
+"Ayu.ExportChatEmpty" = "Tidak ada pesan untuk diekspor.";
+"Ayu.ChatTransferSection" = "Transfer Obrolan";
+"Ayu.ImportChat" = "Impor Obrolan";
+"Ayu.ImportChatFooter" = "Impor obrolan yang diekspor dari WhatsApp, LINE, KakaoTalk, atau dengan “Ekspor Obrolan” di OgluGram (file ZIP atau TXT) ke salah satu obrolan Anda.";
+"Ayu.ImportChatInvalid" = "File ini bukan ekspor obrolan yang didukung.";
+"Ayu.HistorySaveAudio" = "Simpan audio";
+"Ayu.HistoryDeleteEntry" = "Hapus dari riwayat";
+"Ayu.DeletedChats" = "Obrolan Terhapus";
+"Ayu.DeletedChatsInfo" = "Obrolan yang seluruh riwayatnya dihapus. Apa yang disimpan OgluGram darinya tidak pernah dihapus otomatis.";
+"Ayu.DeletedChatSave" = "Simpan sebagai Arsip";
+"Ayu.DeletedChatRemove" = "Hapus dari Daftar";
+"Ayu.DeletedChatDelete" = "Hapus Pesan Tersimpan";
+"Ayu.HistorySubtitle" = "Pesan yang dihapus dan diedit dari obrolan pilihan, hanya disimpan di perangkat ini.";
+"Ayu.HistoryAll" = "Semua";
+"Ayu.HistoryEdited" = "Diedit";
+"Ayu.HistoryNow" = "Sekarang";
+"Ayu.HistoryShowMessage" = "Tampilkan di obrolan";
+"Ayu.HistoryOpenChat" = "Buka obrolan";
+"Ayu.HistoryStopSaving" = "Berhenti menyimpan obrolan ini";
+"Ayu.HistoryNoChats" = "Pilih obrolan untuk riwayat. Tidak ada yang disimpan sampai Anda menambahkan setidaknya satu.";
+"Ayu.HistoryEmptyInfo" = "Pesan yang dihapus dan diedit akan muncul di sini.";
+"Ayu.AddAccountHelp" = "Anda dapat menambahkan hingga 500 akun dengan nomor telepon berbeda.";
+"Ayu.HeroGhostOn" = "Mode Hantu aktif";
+"Ayu.HeroGhostOff" = "Mode Hantu nonaktif";
+"Ayu.HeroHidden" = "Disembunyikan: %@ dari %@";
+"Ayu.GhostSubtitle" = "Online, membaca, mengetik, merekam, mengunggah, dan cerita";
+"Ayu.GhostFooter" = "Mode Hantu mengaktifkan semua sakelar di bawah dan menyimpan nilainya sendiri.";
+"Ayu.HideSection" = "Yang disembunyikan";
+"Ayu.BehaviorSection" = "Perilaku";
+"Ayu.OfflineAfterSending" = "Offline setelah mengirim";
+"Ayu.OfflineAfterSendingInfo" = "Laporkan offline segera setelah setiap pesan terkirim";
+"Ayu.ReadOnSend" = "Baca obrolan saat membalas";
+"Ayu.ReadOnSendInfo" = "Pesan terkirim menandai obrolan sebagai dibaca";
+"Ayu.QuickToggle" = "Sakelar di tab Obrolan";
+"Ayu.QuickToggleInfo" = "Tekan lama tab Obrolan untuk menyalakan atau mematikan Mode Hantu dengan cepat.";
+"Ayu.ContentSection" = "Konten";
+"Ayu.IgnoreProtection" = "Abaikan perlindungan konten";
+"Ayu.IgnoreProtectionInfo" = "Simpan, salin, dan teruskan dari obrolan terlindungi";
+"Ayu.AllowScreenshots" = "Izinkan tangkapan layar";
+"Ayu.AllowScreenshotsInfo" = "Obrolan terlindungi dan rahasia terlihat di tangkapan dan rekaman layar";
+"Ayu.ContentFooter" = "Pesan dari obrolan terlindungi diteruskan sebagai salinan tanpa pengirim; media diunggah ulang. Pengaturan tangkapan layar berlaku untuk layar yang dibuka ulang.";
+"Ayu.SaveDeletedInfo" = "Tetap ada di setiap obrolan; obrolan pilihan juga tampil di riwayat pesan";
+"Ayu.OpenHistory" = "Buka riwayat";
+"Ayu.ClientSection" = "Klien";
+"Ayu.LocalPremiumInfo" = "Emoji dan status Premium hanya di perangkat ini";
+"Ayu.GhostEnable" = "Aktifkan Mode Hantu";
+"Ayu.GhostDisable" = "Nonaktifkan Mode Hantu";
+"Ayu.GhostEnabledToast" = "Mode Hantu diaktifkan";
+"Ayu.GhostDisabledToast" = "Mode Hantu dinonaktifkan";
+"Ayu.ChatListBackground" = "Latar daftar obrolan";
+"Ayu.ConversationBackground" = "Latar obrolan";
+"Ayu.ChooseVideo" = "Pilih video";
+"Ayu.ShowBackground" = "Tampilkan latar";
+
+"Settings.ContentSettings" = "Pengaturan Konten";
+
+"Settings.Tabs.Header" = "TABS";
+"Settings.Tabs.HideTabBar" = "Sembunyikan Tab bar";
+"Settings.Tabs.ShowContacts" = "Tampilkan Tab Kontak";
+"Settings.Tabs.ShowNames" = "Tampilkan Nama Tab";
+
+"Settings.Folders.BottomTab" = "Folder di bawah";
+"Settings.Folders.BottomTabStyle" = "Gaya folder bawah";
+
+/* Do not translate */
+"Settings.Folders.BottomTabStyle.ios" = "iOS";
+/* Do not translate */
+"Settings.Folders.BottomTabStyle.telegram" = "Telegram";
+/* Example: Hide "All Chats" */
+"Settings.Folders.AllChatsHidden" = "Sembunyikan \"%@\"";
+"Settings.Folders.RememberLast" = "Buka folder terakhir";
+"Settings.Folders.RememberLast.Notice" = "OgluGram akan membuka folder yang terakhir digunakan setelah restart atau pergantian akun";
+
+"Settings.Folders.CompactNames" = "Pemisahan yang Lebih Kecil";
+"Settings.Folders.AllChatsTitle" = "Judul \"Semua Obrolan\"";
+"Settings.Folders.AllChatsTitle.short" = "Pendek";
+"Settings.Folders.AllChatsTitle.long" = "Panjang";
+/* Default behaviour for All Chats Folder Title. "All Chats" title: Default */
+"Settings.Folders.AllChatsTitle.none" = "Default";
+
+
+"Settings.ChatList.Header" = "DAFTAR OBROLAN";
+"Settings.CompactChatList" = "Daftar Obrolan Kompak";
+
+"Settings.Profiles.Header" = "PROFIL";
+
+"Settings.Stories.Hide" = "Sembunyikan Cerita";
+"Settings.Stories.WarnBeforeView" = "Tanyakan sebelum melihat";
+"Settings.Stories.DisableSwipeToRecord" = "Nonaktifkan geser untuk merekam";
+
+"Settings.Translation.QuickTranslateButton" = "Bottone di traduzione rapida";
+
+"Stories.Warning.Author" = "Penulis";
+"Stories.Warning.ViewStory" = "Lihat Cerita?";
+/* Author will be able to see that you viewed their Story */
+"Stories.Warning.Notice" = "%@ AKAN TAHU bahwa Anda telah melihat Cerita mereka.";
+"Stories.Warning.NoticeStealth" = "%@ tidak akan tahu bahwa Anda telah melihat Cerita mereka.";
+
+"Settings.Photo.Quality.Notice" = "Kualitas foto keluar dan cerita foto";
+"Settings.Photo.SendLarge" = "Kirim foto berukuran besar";
+"Settings.Photo.SendLarge.Notice" = "Tingkatkan batas sisi pada gambar terkompresi menjadi 2560px";
+
+"Settings.VideoNotes.Header" = "VIDEO BULAT";
+"Settings.VideoNotes.StartWithRearCam" = "Mulai dengan kamera belakang";
+
+"Settings.CustomColors.Header" = "WARNA AKUN";
+"Settings.CustomColors.Saturation" = "SATURASI";
+/* Make sure to escape Percentage sign % */
+"Settings.CustomColors.Saturation.Notice" = "Setel saturasi menjadi 0%% untuk menonaktifkan warna akun";
+
+"Settings.UploadsBoost" = "Peningkatan Unggahan";
+"Settings.DownloadsBoost" = "Peningkatan Unduhan";
+"Settings.DownloadsBoost.Notice" = "Meningkatkan jumlah koneksi paralel dan ukuran potongan file. Jika jaringan Anda tidak dapat menangani bebannya, coba berbagai opsi yang sesuai dengan sambungan Anda.";
+"Settings.DownloadsBoost.none" = "Nonaktif";
+"Settings.DownloadsBoost.medium" = "Sedang";
+"Settings.DownloadsBoost.maximum" = "Maksimal";
+
+"Settings.ShowProfileID" = "Tampilkan ID Profil";
+"Settings.ShowDC" = "Tampilkan Pusat Data";
+"Settings.ShowCreationDate" = "Tampilkan Tanggal Pembuatan Obrolan";
+"Settings.ShowCreationDate.Notice" = "Tanggal pembuatan mungkin tidak diketahui untuk beberapa obrolan.";
+
+"Settings.ShowRegDate" = "Tampilkan Tanggal Pendaftaran";
+"Settings.ShowRegDate.Notice" = "Tanggal pendaftaran adalah perkiraan.";
+
+"Settings.SendWithReturnKey" = "Kirim dengan kunci \"kembali\"";
+"Settings.HidePhoneInSettingsUI" = "Sembunyikan nomor telepon di pengaturan";
+"Settings.HidePhoneInSettingsUI.Notice" = "Nomor Anda akan disembunyikan hanya di UI Pengaturan. Kunjungi Pengaturan Privasi untuk menyembunyikannya dari orang lain.";
+
+"PasscodeSettings.AutoLock.InFiveSeconds" = "Jika menjauh selama 5 detik";
+
+"ProxySettings.UseSystemDNS" = "Gunakan DNS sistem";
+"ProxySettings.UseSystemDNS.Notice" = "Gunakan DNS sistem untuk menghindari timeout jika Anda tidak memiliki akses ke Google DNS";
+
+/* Preserve markdown asterisks! Example: You **don't** need Telegram Premium! */
+"Common.NoTelegramPremiumNeeded" = "Anda **tidak memerlukan** %@!";
+"Common.RestartRequired" = "Diperlukan restart";
+"Common.RestartNow" = "Restart Sekarang";
+"Common.OpenTelegram" = "Buka Telegram";
+"Common.UseTelegramForPremium" = "Harap dicatat bahwa untuk mendapatkan Telegram Premium, Anda harus menggunakan aplikasi Telegram resmi. Setelah Anda mendapatkan Telegram Premium, semua fiturnya akan tersedia di OgluGram.";
+
+"Message.HoldToShowOrReport" = "Tahan untuk Menampilkan atau Melaporkan.";
+
+"Auth.AccountBackupReminder" = "Pastikan Anda memiliki metode akses cadangan. Simpan SIM untuk SMS atau sesi tambahan yang masuk untuk menghindari terkunci.";
+"Auth.UnofficialAppCodeTitle" = "Anda hanya dapat mendapatkan kode dengan aplikasi resmi";
+
+"Settings.SmallReactions" = "Reaksi kecil";
+"Settings.HideReactions" = "Sembunyikan Reaksi";
+
+"ContextMenu.SaveToCloud" = "Simpan ke Cloud";
+"ContextMenu.SelectFromUser" = "Pilih dari Penulis";
+
+"Settings.ContextMenu" = "MENU KONTEKS";
+"Settings.ContextMenu.Notice" = "Entri yang dinonaktifkan akan tersedia di sub-menu \"OgluGram\".";
+
+
+"Settings.ChatSwipeOptions" = "Opsi gesek daftar obrolan";
+"Settings.DeleteChatSwipeOption" = "Geser untuk Menghapus Obrolan";
+/* Re-word like this string on offical app https://translations.telegram.org/en/ios/groups_and_channels/Chat.NextChannelSameLocationSwipeProgress */
+"Settings.PullToNextChannel" = "Tarik untuk obrolan berikutnya";
+/* Re-word like this string on offical app https://translations.telegram.org/en/ios/groups_and_channels/Chat.NextUnreadTopicSwipeProgress */
+"Settings.PullToNextTopic" = "Tarik ke Topik Berikutnya";
+"Settings.GalleryCamera" = "Kamera di galeri";
+/* "Send Message As..." button */
+"Settings.SendAsButton" = "Tombol \"%@\"";
+"Settings.SnapDeletionEffect" = "Efek penghapusan pesan";
+
+"Settings.Stickers.Size" = "UKURAN";
+"Settings.Stickers.Timestamp" = "Tampilkan Timestamp";
+
+"Settings.RecordingButton" = "Tombol Perekaman Suara";
+
+"Settings.DefaultEmojisFirst" = "Berikan prioritas pada emoji standar";
+"Settings.DefaultEmojisFirst.Notice" = "Tampilkan emoji standar sebelum emoji premium di papan tombol emoji";
+
+/* Date when chat was created. "created: 24 May 2016" */
+"Chat.Created" = "dibuat: %@";
+
+/* Date when user joined the chat. "Joined Swiftgram Chat" */
+"Chat.JoinedDateTitle" = "Bergabung %@";
+/* Date when user registered in Telegram. Will be shown like "Registered\n24 May 2016" */
+"Chat.RegDate" = "Terdaftar";
+
+"Settings.messageDoubleTapActionOutgoingEdit" = "Ketuk dua kali untuk mengedit pesan";
+
+"Settings.wideChannelPosts" = "Pos Luas di Saluran";
+"Settings.ForceEmojiTab" = "Papan emoji secara default";
+
+"Settings.forceBuiltInMic" = "Paksa Mikrofon Perangkat";
+"Settings.forceBuiltInMic.Notice" = "Jika diaktifkan, aplikasi akan menggunakan hanya mikrofon perangkat bahkan jika headphone terhubung.";
+
+"Settings.hideChannelBottomButton" = "Sembunyikan Panel Bawah Saluran";
+
+"Settings.CallConfirmation" = "Konfirmasi Panggilan";
+"Settings.CallConfirmation.Notice" = "OgluGram akan meminta konfirmasi Anda sebelum melakukan panggilan.";
+
+/* Confirmation before making a Call */
+"CallConfirmation.Audio.Title" = "Buat Panggilan?";
+
+/* Confirmation before making a Video Call */
+"CallConfirmation.Video.Title" = "Buat Panggilan Video?";
+
+"MutualContact.Label" = "kontak mutual";
+
+"Settings.swipeForVideoPIP" = "Video PIP dengan Geser";
+"Settings.swipeForVideoPIP.Notice" = "Jika diaktifkan, menggeser video akan membukanya dalam mode Gambar-dalam-Gambar.";
+
+"Ayu.Ghost" = "Mode hantu";
+"Ayu.HideRead" = "Sembunyikan tanda dibaca";
+"Ayu.HideOnline" = "Sembunyikan status online";
+"Ayu.HideTyping" = "Sembunyikan mengetik";
+"Ayu.HideRecording" = "Sembunyikan merekam";
+"Ayu.HideUploading" = "Sembunyikan unggahan";
+"Ayu.HideStories" = "Sembunyikan tayangan cerita";
+"Ayu.History" = "Riwayat pesan";
+"Ayu.SaveDeleted" = "Simpan pesan yang dihapus";
+"Ayu.SavePhotos" = "Simpan foto";
+"Ayu.ClearHistory" = "Hapus riwayat";
+"Ayu.EmptyHistory" = "Belum ada riwayat";
+"Ayu.SaveMedia" = "Simpan media dalam cache";
+"Ayu.BeforeEdit" = "Sebelum diedit";
+"Ayu.Deleted" = "Dihapus";
+"Ayu.ServerPresence" = "Di server: %@";
+"Ayu.ServerUnavailable" = "Status server tidak tersedia";
+"Ayu.SendReadReceipt" = "Kirim tanda dibaca";
+"Ayu.ViewWithoutReceipt" = "Lihat tanpa tanda dibaca";
+"Ayu.ReportPhotoView" = "Konfirmasi foto dilihat";
+"Ayu.View" = "Lihat";
+"Ayu.SendReceipt" = "Kirim";
+"Ayu.ReceiptSent" = "Konfirmasi terkirim";
+"Ayu.ReceiptError" = "Tidak dapat mengirim konfirmasi. Periksa koneksi dan coba lagi.";
+"Ayu.IconChangeUnavailable" = "Pilihan disimpan di aplikasi. iOS tidak dapat mengubah ikon Layar Utama.";
+"Ayu.LocalPremium" = "Premium lokal";
+"Ayu.Pins" = "Maksimum obrolan disematkan";
+"Ayu.LocalOnly" = "Hanya di perangkat ini";
+"Ayu.HistoryInfo" = "Hanya obrolan terpilih. Foto dalam cache dan teks: 30 hari, hingga 200 entri. Tanpa pesan rahasia dan sementara.";
+"Ayu.ReadWarning" = "Kirim tanda dibaca untuk obrolan hingga pesan ini?";
+"Ayu.ViewWarning" = "Kirim tanda dilihat dan mulai penghitung media sementara?";
+"Ayu.SilentSending" = "Kirim tanpa suara";
+"Ayu.SilentNever" = "Tidak pernah";
+"Ayu.SilentInGhost" = "Dalam Mode Hantu";
+"Ayu.SilentAlways" = "Selalu";
+"Ayu.ScheduleInGhost" = "Kirim sebagai terjadwal";
+"Ayu.ScheduleInGhostInfo" = "Dalam Mode Hantu pesan terkirim terjadwal 12 detik kemudian, jadi kamu tidak pernah terlihat online";
+"Ayu.ChatsSection" = "Obrolan";
+"Ayu.DisableAds" = "Sembunyikan pesan bersponsor";
+"Ayu.DisableLinkWarning" = "Tanpa peringatan tautan tersembunyi";
+"Ayu.DisableGreeting" = "Tanpa stiker sapaan";
+"Ayu.DimDeleted" = "Pesan terhapus tembus pandang";
+"Ayu.RepeatMessage" = "Ulangi di menu pesan";
+"Ayu.Repeat" = "Ulangi";
+"Ayu.ConfirmStickers" = "Konfirmasi kirim stiker";
+"Ayu.ConfirmGifs" = "Konfirmasi kirim GIF";
+"Ayu.ConfirmSticker" = "Kirim stiker ini?";
+"Ayu.ConfirmGif" = "Kirim GIF ini?";
+"Ayu.Send" = "Kirim";
+"Ayu.ImportLocally" = "Impor secara lokal";
+"Ayu.ImportLocallyInfo" = "Kamu bisa mengimpor obrolan hanya di perangkat ini: pesan muncul di obrolan ini hanya untukmu dan tidak dikirim ke Telegram.";
+"Ayu.ImportLocallyDone" = "Pesan yang diimpor: %@. Hanya terlihat di perangkat ini.";
+"Ayu.ViewDeleted" = "Pesan terhapus";
+"Ayu.DeletedSectionUsers" = "Private chats";
+"Ayu.DeletedSectionGroups" = "Groups";
+"Ayu.DeletedSectionChannels" = "Channels";
+"Ayu.DeletedSearch" = "Search by chat, username or text";
+"Ayu.DeletedSearchEmpty" = "Nothing found.";
+"Ayu.ViewDeletedInfo" = "Obrolan dengan pesan terhapus yang disimpan di perangkat ini. Buka salah satu untuk membaca pesan terhapusnya atau seluruh obrolan.";
+"Ayu.ViewDeletedEmpty" = "Belum ada pesan terhapus.";
+"Ayu.ConfirmReadReceipt" = "Konfirmasi tanda dibaca";
+"Ayu.BannedTitle" = "OgluGram is blocked";
+"Ayu.BannedText" = "Users reported that you scam people using OgluGram, so OgluGram is blocked on this device. If this is a mistake, write to @ayugramiosupdates.";
+"Ayu.WarnTitle" = "Warning";
+"Ayu.WarnText" = "Users reported that you scam people using OgluGram. If this goes on, OgluGram will be blocked for you.";
+"Ayu.WarnOk" = "Got it";
+"Ayu.ReportAttachInfo" = "Add screenshots or videos as proof? Up to 5 files, videos up to 20 MB.";
+"Ayu.ReportAttach" = "Add photos or videos";
+"Ayu.ReportSendNow" = "Send without attachments";
+"Ayu.ReportAttachFailed" = "The report was sent, but some attachments did not upload.";
+"Ayu.Guard.CheckLinks" = "Check links";
+"Ayu.Guard.CheckLinksInfo" = "Warns before opening a known exploit or phishing site. Only a short hash of the domain is sent.";
+"Ayu.Guard.Script" = "No JavaScript on vulnerable iOS";
+"Ayu.Guard.ScriptVulnerable" = "iOS %@ has known WebKit exploits (DarkSword). Sites in the in-app browser open without JavaScript until you allow it, mini apps ask first.";
+"Ayu.Guard.ScriptSafe" = "iOS %@ is not affected by the known WebKit exploits, nothing is blocked.";
+"Ayu.Guard.Session" = "Watch for a stolen session";
+"Ayu.Guard.SessionInfo" = "Alerts you if Telegram sees this session used from another country, which happens when the session key is stolen.";
+"Ayu.Guard.MiniAppTitle" = "Open the mini app?";
+"Ayu.Guard.MiniAppText" = "iOS %@ has known exploits in WebKit, the engine mini apps run in. A malicious mini app can take over the phone and steal your Telegram session. Open only mini apps you trust, and update iOS.";
+"Ayu.Guard.MiniAppAlways" = "Always for this bot";
+"Ayu.Guard.MiniAppOnce" = "Open once";
+"Ayu.Guard.ScriptBlocked" = "JavaScript is off for %@: iOS %@ is vulnerable to WebKit exploits.";
+"Ayu.Guard.ScriptEnable" = "Allow";
+"Ayu.Guard.DangerTitle" = "Dangerous link";
+"Ayu.Guard.DangerText" = "%@ is on the list of sites that spread iPhone exploits or phishing. Opening it can give attackers access to your phone and your Telegram account.";
+"Ayu.Guard.DangerOpen" = "Open anyway";
+"Ayu.Guard.DangerCancel" = "Don't open";
+"Ayu.Guard.NoticeTitle" = "Your iOS is vulnerable";
+"Ayu.Guard.NoticeText" = "iOS %@ has known exploits (DarkSword) that take over the phone from a web page and can steal your Telegram session without creating a new one.\n\nUpdate iOS if you can. Until then OgluGram opens sites without JavaScript, asks before mini apps and warns about known dangerous links. Don't open strange links or unknown mini apps. If something odd happens with your account, terminate your sessions.";
+"Ayu.Guard.SessionTitle" = "Someone may be using your session";
+"Ayu.Guard.SessionText" = "Telegram sees this session active from %@ (%@), but you are in %@.\n\nIf you are not using a VPN, your session key may have been stolen. Log out and back in to make a new key: the stolen one stops working.";
+"Ayu.Guard.SessionReset" = "Log out and make a new key";
+"Ayu.Guard.SessionOthers" = "Terminate all other sessions";
+"Ayu.Guard.SessionMine" = "It's me (VPN)";
+"Ayu.Guard.ResetTitle" = "Log out?";
+"Ayu.Guard.ResetText" = "You will need to log in again with a code. Your chats stay on Telegram's servers. The old session key stops working right away.";
+"Ayu.Guard.ResetConfirm" = "Log out";
+"Ayu.Py.InstallKind" = "exteraGram plugin (Python)";
+"Ayu.Py.InstallAccess" = "Python plugins can read and send messages and use the network.";
+"Ayu.Py.Compat.Full" = "Compatible with OgluGram.";
+"Ayu.Py.Compat.Partial" = "Partly compatible. These parts only work on Android and will be skipped:";
+"Ayu.Py.Compat.Unsupported" = "Needs libraries OgluGram does not have: %@. It will most likely not work.";
+"Ayu.Py.Compat.hooks" = "changes to the Android app code";
+"Ayu.Py.Compat.ui" = "custom Android screens";
+"Ayu.Py.Compat.requests" = "direct Telegram API requests";
+"Ayu.Py.Compat.media" = "sending files and media";
+"Ayu.Py.Compat.files" = "Android file storage";
+"Ayu.Py.Settings" = "Plugin settings";
+"Ayu.Py.Actions" = "Actions";
+"Ayu.Py.Custom" = "Open";
+"Ayu.Py.SettingsEmpty" = "This plugin has no settings.";
+"Ayu.Py.SettingsUnavailable" = "Turn the plugin on to change its settings.";
