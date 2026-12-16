@@ -24,10 +24,15 @@ class ConfigurationTests(unittest.TestCase):
         self.assertEqual(config['is_internal_build'], 'true')
 
     def test_missing_secrets_fail_without_echoing_values(self):
-        del self.env['APPLE_TEAM_ID']
-        with self.assertRaisesRegex(ValueError, 'APPLE_TEAM_ID') as error:
+        del self.env['APP_BUNDLE_ID']
+        with self.assertRaisesRegex(ValueError, 'APP_BUNDLE_ID') as error:
             ci.build_configuration(self.env)
         self.assertNotIn(self.env['TELEGRAM_API_HASH'], str(error.exception))
+
+    def test_apple_team_id_is_optional_with_default(self):
+        del self.env['APPLE_TEAM_ID']
+        config = ci.build_configuration(self.env)
+        self.assertEqual(config['team_id'], '0000000000')
 
     def test_rejects_starlark_injection_into_upstream_variables(self):
         for key in self.env:
