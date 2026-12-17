@@ -212,7 +212,9 @@ func infoItems(
                 interaction.requestLayout(animated)
             }))
         }
-        if let ayuNumber = ayuGramProfileEntry(peerId: user.id)?.number, ayuNumber != user.phone.flatMap({ AyuGramProfileEntry.normalizeNumber($0) }) {
+        let larpSnapshot = isMyProfile ? OgluLarpSettings.shared.snapshot : nil
+        let localFakeNumber = larpSnapshot.flatMap { AyuGramProfileEntry.normalizeNumber($0.fakePhoneNumber) }
+        if let ayuNumber = localFakeNumber ?? ayuGramProfileEntry(peerId: user.id)?.number, ayuNumber != user.phone.flatMap({ AyuGramProfileEntry.normalizeNumber($0) }) {
             items[currentPeerInfoSection]!.append(PeerInfoScreenLabeledValueItem(id: ItemAyuFakeNumber, label: i18n("Ayu.FakeNumber.Label", presentationData.strings.baseLanguageCode), text: AyuGramProfileEntry.formatNumber(ayuNumber), textColor: .accent, action: { node, progress in
                 interaction.openPhone(ayuNumber, node, nil, progress)
             }, longTapAction: nil, contextAction: { node, gesture, _ in
@@ -221,7 +223,23 @@ func infoItems(
                 interaction.requestLayout(animated)
             }))
         }
-        let ayuFakeUsernames: [String] = (ayuGramProfileEntry(peerId: user.id)?.usernames ?? []).filter { name in
+        let localFakeUsernames: [String]
+        if let larpSnapshot, larpSnapshot.fakeUsernamesShow, !larpSnapshot.fakeFragmentUsernames.isEmpty {
+            localFakeUsernames = larpSnapshot.fakeFragmentUsernames
+                .components(separatedBy: CharacterSet(charactersIn: ",;\n\r\t "))
+                .map { $0.trimmingCharacters(in: .whitespacesAndNewlines).lowercased() }
+                .map { $0.hasPrefix("@") ? String($0.dropFirst()) : $0 }
+                .filter { !$0.isEmpty }
+        } else {
+            localFakeUsernames = []
+        }
+        var mergedFakeUsernames = localFakeUsernames
+        for name in (ayuGramProfileEntry(peerId: user.id)?.usernames ?? []) {
+            if !mergedFakeUsernames.contains(name) {
+                mergedFakeUsernames.append(name)
+            }
+        }
+        let ayuFakeUsernames: [String] = mergedFakeUsernames.filter { name in
             return !user.usernames.contains(where: { $0.username.lowercased() == name })
         }
         if let mainUsername = user.addressName {

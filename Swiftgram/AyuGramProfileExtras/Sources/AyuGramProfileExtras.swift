@@ -184,7 +184,19 @@ public func ayuGramFakeNftItems(engine: TelegramEngine, peerId: EnginePeer.Id) -
     }
     return ayuGramProfileEntrySignal(peerId: peerId)
     |> map { entry -> [AyuGramProfileNft] in
-        return entry?.orderedNfts ?? []
+        var list = entry?.orderedNfts ?? []
+        if AyuGramProfileRelay.shared.activeAccount == ayuGramRawPeerId(peerId) {
+            let localSlugs = OgluLarpSettings.shared.snapshot.fakeNftSlug
+                .components(separatedBy: CharacterSet(charactersIn: ",\n\r "))
+                .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
+                .filter { !$0.isEmpty }
+            for slug in localSlugs {
+                if !list.contains(where: { $0.slug?.lowercased() == slug.lowercased() }) {
+                    list.append(AyuGramProfileNft(slug: slug, pinned: false))
+                }
+            }
+        }
+        return list
     }
     |> distinctUntilChanged
     |> mapToSignal { nfts -> Signal<[AyuGramFakeNftItem], NoError> in

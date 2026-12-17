@@ -1520,7 +1520,6 @@ private func extractAccountManagerState(records: AccountRecordsView<TelegramAcco
                         }
                         navigationController.pushViewController(ayuGramAssistantController(context: context))
                     }
-                    ayuGramArmTamperWatchdog()
 
                     self.mainWindow.debugAction = nil
                     self.mainWindow.viewController = context.rootController

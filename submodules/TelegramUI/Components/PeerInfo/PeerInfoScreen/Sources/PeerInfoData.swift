@@ -1656,7 +1656,7 @@ func peerInfoScreenData(
                 let (businessConnectedBot, walletBalance, agentState) = businessConnectedBotAndWalletBalanceAndAgentState
                 var availablePanes = availablePanes
                 let ayuEntry = ayuGramProfileEntry(peerId: userPeerId, refresh: false)
-                let ayuHasFakeNfts = ayuEntry?.nfts.isEmpty == false
+                let ayuHasFakeNfts = ayuEntry?.nfts.isEmpty == false || (isMyProfile && !OgluLarpSettings.shared.snapshot.fakeNftSlug.isEmpty)
                 let ayuHidesRealGifts = ayuGramProfileHidesRealGifts(entry: ayuEntry, peerId: userPeerId, accountPeerId: context.account.peerId)
                 if isMyProfile {
                     availablePanes?.insert(.stories, at: 0)

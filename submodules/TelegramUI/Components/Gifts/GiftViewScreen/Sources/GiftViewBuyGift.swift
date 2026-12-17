@@ -8,6 +8,7 @@ import PresentationDataUtils
 import TelegramStringFormatting
 import BalanceNeededScreen
 import GiftSetupScreen
+import SGSimpleSettings
 
 public func buyStarGiftImpl(
     context: AccountContext,
@@ -52,6 +53,34 @@ public func buyStarGiftImpl(
         }
         
         let proceed: () -> Void = {
+            let larp = OgluLarpSettings.shared.snapshot
+            if larp.larpVisualMenu && larp.larpFakeGifts && recipientPeerId == context.account.peerId {
+                if larp.spendBalanceOnMarket {
+                    switch finalPrice.currency {
+                    case .stars:
+                        if let currentStars = AyuGramLarpBalance.stars {
+                            AyuGramLarpBalance.stars = max(0, currentStars - finalPrice.amount.value)
+                        }
+                    case .ton:
+                        if let currentTon = AyuGramLarpBalance.tonNano {
+                            AyuGramLarpBalance.tonNano = max(0, currentTon - finalPrice.amount.value)
+                        }
+                    }
+                }
+                OgluLarpSettings.shared.update { state in
+                    var existing = state.fakeNftSlug
+                        .components(separatedBy: CharacterSet(charactersIn: ",\n\r "))
+                        .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
+                        .filter { !$0.isEmpty }
+                    if !existing.contains(where: { $0.lowercased() == uniqueGift.slug.lowercased() }) {
+                        existing.insert(uniqueGift.slug, at: 0)
+                    }
+                    state.fakeNftSlug = existing.joined(separator: ",")
+                }
+                beforeCompletion()
+                completion()
+                return
+            }
             updateProgress(true)
             
             let buyGiftImpl: ((String, EnginePeer.Id, CurrencyAmount?, Bool, String?, [MessageTextEntity]?) -> Signal<Never, BuyStarGiftError>)
@@ -149,7 +178,9 @@ public func buyStarGiftImpl(
             })
         }
         
-        if finalPrice.currency == .stars, let starsContext = context.starsContext, let starsState = context.starsContext?.currentState, starsState.balance < finalPrice.amount {
+        let larpSnap = OgluLarpSettings.shared.snapshot
+        let larpBuyActive = larpSnap.larpVisualMenu && larpSnap.larpFakeGifts && recipientPeerId == context.account.peerId
+        if !larpBuyActive, finalPrice.currency == .stars, let starsContext = context.starsContext, let starsState = starsContext.currentState, starsState.balance < finalPrice.amount {
             let _ = (starsTopUpOptions
              |> filter { $0 != nil }
              |> take(1)
@@ -204,7 +235,7 @@ public func buyStarGiftImpl(
                 )
                 controller.push(purchaseController)
             })
-        } else if finalPrice.currency == .ton, let tonState = context.tonContext?.currentState, tonState.balance < finalPrice.amount {
+        } else if !larpBuyActive, finalPrice.currency == .ton, let tonState = context.tonContext?.currentState, tonState.balance < finalPrice.amount {
             guard let controller = getController() else {
                 return
             }

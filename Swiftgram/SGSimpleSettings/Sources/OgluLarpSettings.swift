@@ -85,6 +85,9 @@ public final class OgluLarpSettings {
         cache = current
         lock.unlock()
         NotificationCenter.default.post(name: Self.didChange, object: self)
+        if let active = AyuGramProfileRelay.shared.activeAccount {
+            NotificationCenter.default.post(name: AyuGramProfileRelay.didChange, object: nil, userInfo: ["peerIds": [active]])
+        }
     }
 
     public func resetAll() {
@@ -96,6 +99,9 @@ public final class OgluLarpSettings {
         AyuGramLarpBalance.stars = nil
         AyuGramLarpBalance.tonNano = nil
         NotificationCenter.default.post(name: Self.didChange, object: self)
+        if let active = AyuGramProfileRelay.shared.activeAccount {
+            NotificationCenter.default.post(name: AyuGramProfileRelay.didChange, object: nil, userInfo: ["peerIds": [active]])
+        }
     }
 
     public static func backupsDirectory() -> URL? {
