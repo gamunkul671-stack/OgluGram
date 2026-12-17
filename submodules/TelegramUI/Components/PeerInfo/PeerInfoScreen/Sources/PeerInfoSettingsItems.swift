@@ -225,6 +225,7 @@ func settingsItems(showProfileId: Bool, data: PeerInfoScreenData?, context: Acco
     }
     
     // Swiftgram Pro, Swiftgram, and AyuGram entries removed from Settings (Larp menu lives in Power Saving).
+    let sgWebSettings = context.currentAppConfiguration.with({ $0 }).sgWebSettings
 
     var appIndex = 1000
     if let settings = data.globalSettings {
