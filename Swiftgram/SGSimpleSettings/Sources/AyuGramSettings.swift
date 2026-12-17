@@ -8,13 +8,22 @@ public struct AyuGramPrivacySettings: Codable, Equatable {
     public var antiRecording = false
     public var antiUploading = false
     public var storyPrivacy = false
-    /// Deleted, disappearing and one-time messages are always kept on this device.
-    public var messageHistory: Bool {
-        get { true }
-        set {}
-    }
+    /// Deleted, disappearing and one-time messages are kept on this device when enabled.
+    public var messageHistory = true
 
     public init() {}
+
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.ghostMode = try container.decodeIfPresent(Bool.self, forKey: .ghostMode) ?? false
+        self.antiRead = try container.decodeIfPresent(Bool.self, forKey: .antiRead) ?? false
+        self.antiOnline = try container.decodeIfPresent(Bool.self, forKey: .antiOnline) ?? false
+        self.antiTyping = try container.decodeIfPresent(Bool.self, forKey: .antiTyping) ?? false
+        self.antiRecording = try container.decodeIfPresent(Bool.self, forKey: .antiRecording) ?? false
+        self.antiUploading = try container.decodeIfPresent(Bool.self, forKey: .antiUploading) ?? false
+        self.storyPrivacy = try container.decodeIfPresent(Bool.self, forKey: .storyPrivacy) ?? false
+        self.messageHistory = try container.decodeIfPresent(Bool.self, forKey: .messageHistory) ?? true
+    }
 
     public var suppressRead: Bool { ghostMode || antiRead }
     public var suppressOnline: Bool { ghostMode || antiOnline }

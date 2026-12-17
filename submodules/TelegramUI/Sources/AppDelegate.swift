@@ -371,7 +371,9 @@ private func extractAccountManagerState(records: AccountRecordsView<TelegramAcco
         
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil) -> Bool {
         AyuLegacyUILaunch.prime(countsAsUserLaunch: application.applicationState != .background)
-        AyuGramFrameRateCap.install()
+        ogluLarpSettingsControllerProvider = { context in
+            return ogluLarpSettingsScreen(context: context)
+        }
         precondition(!testIsLaunched)
         testIsLaunched = true
         CrashReportCollector.shared.start()
@@ -484,7 +486,6 @@ private func extractAccountManagerState(records: AccountRecordsView<TelegramAcco
         }
         //
         
-        AyuGramRenderGate.install()
         hostView.containerView.layer.addSublayer(MetalEngine.shared.rootLayer)
         // On the first start after an update, compile the pipelines that would otherwise stall their first use.
         if MetalEngine.shared.pipelineCache.isFresh {
@@ -1503,8 +1504,6 @@ private func extractAccountManagerState(records: AccountRecordsView<TelegramAcco
                         print("Application: context took \(readyTime) to become ready")
                     }
                     print("Launch to ready took \((CFAbsoluteTimeGetCurrent() - launchStartTime) * 1000.0) ms")
-                    // AyuGram: offer a newer build once the interface is up.
-                    ayuGramPresentUpdateIfNeeded(context: context.context)
                     ayuGramOpenWebSearch = { context, query in
                         guard let navigationController = context.sharedContext.mainWindow?.viewController as? NavigationController else {
                             return

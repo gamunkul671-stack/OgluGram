@@ -86,21 +86,26 @@ public enum EnergySavingItemType: CaseIterable {
     }
 }
 
+public var ogluLarpSettingsControllerProvider: ((AccountContext) -> ViewController)?
+
 private final class EnergeSavingSettingsScreenArguments {
     let updateThreshold: (Int32) -> Void
     let toggleItem: (EnergySavingItemType) -> Void
     let displayDisabledTooltip: () -> Void
+    let openLarp: () -> Void
     
-    init(updateThreshold: @escaping (Int32) -> Void, toggleItem: @escaping (EnergySavingItemType) -> Void, displayDisabledTooltip: @escaping () -> Void) {
+    init(updateThreshold: @escaping (Int32) -> Void, toggleItem: @escaping (EnergySavingItemType) -> Void, displayDisabledTooltip: @escaping () -> Void, openLarp: @escaping () -> Void) {
         self.updateThreshold = updateThreshold
         self.toggleItem = toggleItem
         self.displayDisabledTooltip = displayDisabledTooltip
+        self.openLarp = openLarp
     }
 }
 
 private enum EnergeSavingSettingsScreenSection: Int32 {
     case all
     case items
+    case larp
 }
 
 public enum EnergySavingEntryTag: ItemListItemTag, Equatable {
@@ -122,6 +127,8 @@ private enum EnergeSavingSettingsScreenEntry: ItemListNodeEntry {
         case allFooter
         case itemsHeader
         case item(EnergySavingItemType)
+        case larpHeader
+        case larpItem
     }
     
     case allHeader(Bool?)
@@ -129,6 +136,8 @@ private enum EnergeSavingSettingsScreenEntry: ItemListNodeEntry {
     case allFooter(String)
     case item(index: Int, type: EnergySavingItemType, value: Bool, enabled: Bool)
     case itemsHeader
+    case larpHeader
+    case larpItem
     
     var section: ItemListSectionId {
         switch self {
@@ -136,6 +145,8 @@ private enum EnergeSavingSettingsScreenEntry: ItemListNodeEntry {
             return EnergeSavingSettingsScreenSection.all.rawValue
         case .item, .itemsHeader:
             return EnergeSavingSettingsScreenSection.items.rawValue
+        case .larpHeader, .larpItem:
+            return EnergeSavingSettingsScreenSection.larp.rawValue
         }
     }
     
@@ -151,6 +162,10 @@ private enum EnergeSavingSettingsScreenEntry: ItemListNodeEntry {
             return -1
         case let .item(index, _, _, _):
             return index
+        case .larpHeader:
+            return 1000
+        case .larpItem:
+            return 1001
         }
     }
     
@@ -166,6 +181,10 @@ private enum EnergeSavingSettingsScreenEntry: ItemListNodeEntry {
             return .itemsHeader
         case let .item(_, type, _, _):
             return .item(type)
+        case .larpHeader:
+            return .larpHeader
+        case .larpItem:
+            return .larpItem
         }
     }
     
@@ -210,6 +229,12 @@ private enum EnergeSavingSettingsScreenEntry: ItemListNodeEntry {
             }, activatedWhileDisabled: {
                 arguments.displayDisabledTooltip()
             }, tag: EnergySavingEntryTag.item(type))
+        case .larpHeader:
+            return ItemListSectionHeaderItem(presentationData: presentationData, text: "OgluGram", sectionId: self.section)
+        case .larpItem:
+            return ItemListDisclosureItem(presentationData: presentationData, systemStyle: .glass, icon: PresentationResourcesSettings.effects, title: "OgluGram", label: "Larp", sectionId: self.section, style: .blocks, action: {
+                arguments.openLarp()
+            })
         }
     }
 }
@@ -257,6 +282,11 @@ private func energeSavingSettingsScreenEntries(
         entries.append(.item(index: entries.count, type: type, value: settings.energyUsageSettings[keyPath: type.settingsKeyPath] && itemsEnabled, enabled: itemsEnabled))
     }
     
+    if ogluLarpSettingsControllerProvider != nil {
+        entries.append(.larpHeader)
+        entries.append(.larpItem)
+    }
+    
     return entries
 }
 
@@ -289,6 +319,11 @@ public func energySavingSettingsScreen(context: AccountContext, focusOnItemTag: 
                 text = (context.sharedContext.currentPresentationData.with { $0 }).strings.PowerSavingScreen_OptionChangeAlertConditional
             }
             displayTooltipImpl?(.universal(animation: "lowbattery_30", scale: 1.0, colors: [:], title: nil, text: text, customUndoText: nil, timeout: 5.0))
+        },
+        openLarp: {
+            if let controller = ogluLarpSettingsControllerProvider?(context) {
+                pushControllerImpl?(controller)
+            }
         }
     )
     
