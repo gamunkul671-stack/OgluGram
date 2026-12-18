@@ -1,5 +1,6 @@
 import SGRegDateScheme
 import SGRegDate
+import SGSimpleSettings
 import AyuGramProfileExtras
 import Foundation
 import UIKit
