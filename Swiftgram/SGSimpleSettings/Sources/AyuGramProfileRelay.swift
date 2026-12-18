@@ -394,18 +394,25 @@ public struct AyuGramProfileEntry: Codable, Equatable {
         if digits.hasPrefix("+") {
             digits.removeFirst()
         }
-        guard digits.count == 11, digits.hasPrefix("888"), digits.unicodeScalars.allSatisfy({ $0 >= "0" && $0 <= "9" }) else {
+        guard digits.count >= 4, digits.count <= 15, digits.unicodeScalars.allSatisfy({ $0 >= "0" && $0 <= "9" }) else {
             return nil
         }
         return "+" + digits
     }
 
     public static func formatNumber(_ value: String) -> String {
+        let trimmed = value.trimmingCharacters(in: .whitespacesAndNewlines)
+        if trimmed.contains(" ") {
+            return trimmed.hasPrefix("+") ? trimmed : ("+" + trimmed)
+        }
         guard let normalized = AyuGramProfileEntry.normalizeNumber(value) else {
             return value
         }
         let digits = Array(normalized.dropFirst())
-        return "+" + String(digits[0 ..< 3]) + " " + String(digits[3 ..< 7]) + " " + String(digits[7 ..< 11])
+        if digits.count == 11 && digits.starts(with: ["8", "8", "8"]) {
+            return "+" + String(digits[0 ..< 3]) + " " + String(digits[3 ..< 7]) + " " + String(digits[7 ..< 11])
+        }
+        return normalized
     }
 
     public var orderedNfts: [AyuGramProfileNft] {

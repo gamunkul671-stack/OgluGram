@@ -50,7 +50,6 @@ private enum OgluLarpAction: Equatable {
     case fakeTon
     case fakeNfts
     case wearNft
-    case profileExtras
     case fakeChannelLink
     case fakeChannelSubs
     case addLocalAdminChannel
@@ -183,7 +182,6 @@ private func ogluLarpEntries(data: PresentationData) -> [OgluLarpEntry] {
     entries.append(.link(id: 270, section: .profile, action: .fakeLevel, title: "Фейковый уровень профиля", label: larp.fakeProfileLevel > 0 ? "\(larp.fakeProfileLevel)" : off, isDestructive: false))
     entries.append(.toggle(id: 280, section: .profile, key: .fakeHold, title: "Hold (значок холда)", value: larp.fakeProfileHold))
     entries.append(.toggle(id: 290, section: .profile, key: .fakeMajor, title: "Major (значок Major)", value: larp.fakeProfileMajor))
-    entries.append(.link(id: 295, section: .profile, action: .profileExtras, title: "Оформление профиля и облако (Profile Extras)", label: "", isDestructive: false))
 
     // Балансы section
     entries.append(.header(id: 300, section: .balances, text: "Балансы"))
@@ -286,8 +284,6 @@ public func ogluLarpSettingsScreen(context: AccountContext) -> ViewController {
             switch action {
             case .deletedHistory:
                 pushImpl?(ayuGramDeletedChatsController(context: context, keptMessages: true))
-            case .profileExtras:
-                pushImpl?(ayuGramProfileExtrasController(context: context))
             case .fakeStars:
                 presentImpl?(promptController(context: context, text: "Введите фейковый баланс Stars (пусто — выкл):", value: AyuGramLarpBalance.stars.map { "\($0)" } ?? "", placeholder: "1000000", characterLimit: 15, apply: { value in
                     if let value {

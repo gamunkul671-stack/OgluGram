@@ -33,6 +33,7 @@ import TelegramNotices
 import PremiumLockButtonSubtitleComponent
 import StarsBalanceOverlayComponent
 import BalanceNeededScreen
+import SGSimpleSettings
 import GiftItemComponent
 import GiftAnimationComponent
 import ChatThemeScreen
@@ -2518,19 +2519,22 @@ private final class GiftViewSheetContent: CombinedComponent {
                 return
             }
             
-            guard let _ = self.buyForm else {
-                let alertController = textAlertController(
-                    context: context,
-                    title: nil,
-                    text: presentationData.strings.Gift_Buy_ErrorUnknown,
-                    actions: [TextAlertAction(type: .defaultAction, title: presentationData.strings.Common_OK, action: {})],
-                    parseMarkdown: true
-                )
-                controller.present(alertController, in: .window(.root))
-                return
-            }
-            
             let recipientPeerId = self.recipientPeerId ?? self.context.account.peerId
+            let larp = OgluLarpSettings.shared.snapshot
+            let larpBuyActive = larp.larpVisualMenu && larp.larpFakeGifts && recipientPeerId == self.context.account.peerId
+            if !larpBuyActive {
+                guard let _ = self.buyForm else {
+                    let alertController = textAlertController(
+                        context: context,
+                        title: nil,
+                        text: presentationData.strings.Gift_Buy_ErrorUnknown,
+                        actions: [TextAlertAction(type: .defaultAction, title: presentationData.strings.Common_OK, action: {})],
+                        parseMarkdown: true
+                    )
+                    controller.present(alertController, in: .window(.root))
+                    return
+                }
+            }
             buyStarGiftImpl(
                 context: self.context,
                 recipientPeerId: recipientPeerId,

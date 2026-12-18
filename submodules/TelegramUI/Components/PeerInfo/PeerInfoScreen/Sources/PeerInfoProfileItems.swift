@@ -215,7 +215,8 @@ func infoItems(
         let larpSnapshot = isMyProfile ? OgluLarpSettings.shared.snapshot : nil
         let localFakeNumber = larpSnapshot.flatMap { AyuGramProfileEntry.normalizeNumber($0.fakePhoneNumber) }
         if let ayuNumber = localFakeNumber ?? ayuGramProfileEntry(peerId: user.id)?.number, ayuNumber != user.phone.flatMap({ AyuGramProfileEntry.normalizeNumber($0) }) {
-            items[currentPeerInfoSection]!.append(PeerInfoScreenLabeledValueItem(id: ItemAyuFakeNumber, label: i18n("Ayu.FakeNumber.Label", presentationData.strings.baseLanguageCode), text: AyuGramProfileEntry.formatNumber(ayuNumber), textColor: .accent, action: { node, progress in
+            let displayNumber = localFakeNumber != nil ? AyuGramProfileEntry.formatNumber(larpSnapshot?.fakePhoneNumber ?? ayuNumber) : AyuGramProfileEntry.formatNumber(ayuNumber)
+            items[currentPeerInfoSection]!.append(PeerInfoScreenLabeledValueItem(id: ItemAyuFakeNumber, label: i18n("Ayu.FakeNumber.Label", presentationData.strings.baseLanguageCode), text: displayNumber, textColor: .accent, action: { node, progress in
                 interaction.openPhone(ayuNumber, node, nil, progress)
             }, longTapAction: nil, contextAction: { node, gesture, _ in
                 interaction.openPhone(ayuNumber, node, gesture, nil)

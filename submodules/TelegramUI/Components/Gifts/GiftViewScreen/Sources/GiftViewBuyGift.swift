@@ -77,8 +77,10 @@ public func buyStarGiftImpl(
                     }
                     state.fakeNftSlug = existing.joined(separator: ",")
                 }
-                beforeCompletion()
-                completion()
+                Queue.mainQueue().after(0.15) {
+                    beforeCompletion()
+                    completion()
+                }
                 return
             }
             updateProgress(true)

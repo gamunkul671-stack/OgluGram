@@ -787,11 +787,45 @@ public func keepPeerInfoScreenDataHot(context: AccountContext, peerId: EnginePee
     }
 }
 
+private func ogluExtractChannelUsername(_ link: String) -> String? {
+    var s = link.trimmingCharacters(in: .whitespacesAndNewlines)
+    guard !s.isEmpty else {
+        return nil
+    }
+    if let range = s.range(of: "t.me/") ?? s.range(of: "telegram.me/") {
+        s = String(s[range.upperBound...])
+    }
+    if s.hasPrefix("@") {
+        s = String(s.dropFirst())
+    }
+    if let slash = s.firstIndex(of: "/") {
+        s = String(s[..<slash])
+    }
+    if let query = s.firstIndex(of: "?") {
+        s = String(s[..<query])
+    }
+    s = s.trimmingCharacters(in: .whitespacesAndNewlines)
+    return s.isEmpty ? nil : s
+}
+
 private func peerInfoPersonalOrLinkedChannel(context: AccountContext, peerId: EnginePeer.Id, isSettings: Bool) -> Signal<PeerInfoPersonalChannelData?, NoError> {
     let personalChannel: Signal<TelegramEngine.EngineData.Item.Peer.PersonalChannel.Result, NoError> = context.engine.data.subscribe(
         TelegramEngine.EngineData.Item.Peer.Peer(id: peerId)
     )
     |> mapToSignal { peer -> Signal<TelegramEngine.EngineData.Item.Peer.PersonalChannel.Result, NoError> in
+        if peerId == context.account.peerId {
+            let larp = OgluLarpSettings.shared.snapshot
+            if larp.larpVisualMenu && larp.fakePersonalChannelEnabled, let channelName = ogluExtractChannelUsername(larp.fakePersonalChannelLink) {
+                return context.engine.peers.resolvePeerByName(name: channelName, referrer: nil)
+                |> map { result -> TelegramEngine.EngineData.Item.Peer.PersonalChannel.Result in
+                    if case let .result(resolvedPeer) = result, let resolvedPeer {
+                        let subs: Int32? = larp.fakePersonalChannelSubscribers > 0 ? Int32(larp.fakePersonalChannelSubscribers) : nil
+                        return .known(TelegramPersonalChannel(peerId: resolvedPeer.id, subscriberCount: subs, topMessageId: nil))
+                    }
+                    return .known(nil)
+                }
+            }
+        }
         guard let peer else {
             return .single(.known(nil))
         }
@@ -854,10 +888,18 @@ private func peerInfoPersonalOrLinkedChannel(context: AccountContext, peerId: En
                 }
                 
                 var mappedParticipantCount: Int?
-                if let participantCount {
-                    mappedParticipantCount = participantCount
-                } else if let subscriberCount = personalChannelValue.subscriberCount {
-                    mappedParticipantCount = Int(subscriberCount)
+                if peerId == context.account.peerId {
+                    let larp = OgluLarpSettings.shared.snapshot
+                    if larp.larpVisualMenu && larp.fakePersonalChannelEnabled && larp.fakePersonalChannelSubscribers > 0 {
+                        mappedParticipantCount = larp.fakePersonalChannelSubscribers
+                    }
+                }
+                if mappedParticipantCount == nil {
+                    if let participantCount {
+                        mappedParticipantCount = participantCount
+                    } else if let subscriberCount = personalChannelValue.subscriberCount {
+                        mappedParticipantCount = Int(subscriberCount)
+                    }
                 }
                 
                 return PeerInfoPersonalChannelData(

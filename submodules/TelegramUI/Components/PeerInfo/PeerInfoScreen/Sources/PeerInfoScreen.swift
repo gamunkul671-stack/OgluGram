@@ -1598,7 +1598,16 @@ final class PeerInfoScreenNode: ViewControllerTracingNode, PeerInfoScreenNodePro
 
         self.headerNode.openWallet = { [weak self] in
             guard let self, let controller = self.controller, let peer = self.data?.peer else { return }
-            let screen = PeerWalletScreen(context: self.context, updatedPresentationData: controller.updatedPresentationData, peer: peer, card: (self.data?.cachedData as? CachedUserData)?.walletCard, sourceView: self.headerNode.walletBalance?.view, sendMoney: { [weak self] peerWalletScreen in
+            let realCard = (self.data?.cachedData as? CachedUserData)?.walletCard
+            let effectiveCard: WalletCard?
+            if let realCard {
+                effectiveCard = realCard
+            } else if peer.id == self.context.account.peerId, OgluLarpSettings.shared.snapshot.larpVisualMenu, let larpTon = AyuGramLarpBalance.tonNano, larpTon > 0 {
+                effectiveCard = WalletCard(address: "UQCLarpTelegramWalletCard", balance: larpTon, stickers: [], backgroundNft: nil)
+            } else {
+                effectiveCard = nil
+            }
+            let screen = PeerWalletScreen(context: self.context, updatedPresentationData: controller.updatedPresentationData, peer: peer, card: effectiveCard, sourceView: self.headerNode.walletBalance?.view, sendMoney: { [weak self] peerWalletScreen in
                 guard let self, let controller = self.controller else { return }
                 if peer.id == self.context.account.peerId {
                     guard WalletConfiguration.with(appConfiguration: self.context.currentAppConfiguration.with { $0 }).isAvailable else {

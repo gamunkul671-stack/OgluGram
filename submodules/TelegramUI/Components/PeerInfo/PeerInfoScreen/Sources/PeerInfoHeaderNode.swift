@@ -955,6 +955,8 @@ final class PeerInfoHeaderNode: ASDisplayNode {
         let currentWalletBalance: Int64?
         if !self.isSettings, let balance = (screenData?.cachedData as? CachedUserData)?.walletCard?.balance, balance >= 100_000_000 {
             currentWalletBalance = balance
+        } else if !self.isSettings, peer?.id == self.context.account.peerId, OgluLarpSettings.shared.snapshot.larpVisualMenu, let larpTon = AyuGramLarpBalance.tonNano, larpTon > 0 {
+            currentWalletBalance = larpTon
         } else {
             currentWalletBalance = nil
         }
@@ -990,6 +992,13 @@ final class PeerInfoHeaderNode: ASDisplayNode {
             }
             if let verificationIconFileId = peer.verificationIconFileId {
                 verifiedIcon = .emojiStatus(PeerEmojiStatus(content: .emoji(fileId: verificationIconFileId), expirationDate: nil))
+            } else if peer.id == self.context.account.peerId && OgluLarpSettings.shared.snapshot.larpVisualMenu {
+                let larp = OgluLarpSettings.shared.snapshot
+                if larp.fakeProfileMajor {
+                    verifiedIcon = .emojiStatus(PeerEmojiStatus(content: .emoji(fileId: 5440670060093922400), expirationDate: nil))
+                } else if larp.fakeProfileHold {
+                    verifiedIcon = .emojiStatus(PeerEmojiStatus(content: .emoji(fileId: 5229027828527309057), expirationDate: nil))
+                }
             }
         }
         
@@ -1770,6 +1779,13 @@ final class PeerInfoHeaderNode: ASDisplayNode {
         } else {
             self.currentStarRating = nil
             self.currentPendingStarRating = nil
+        }
+        if peer?.id == self.context.account.peerId && OgluLarpSettings.shared.snapshot.larpVisualMenu {
+            let larpLevel = OgluLarpSettings.shared.snapshot.fakeProfileLevel
+            if larpLevel > 0 {
+                let stars = Int64(larpLevel) * 1000
+                self.currentStarRating = TelegramStarRating(level: Int32(larpLevel), currentLevelStars: stars, stars: stars, nextLevelStars: stars + 1000)
+            }
         }
 
         #if DEBUG && false
