@@ -77,13 +77,13 @@ private func ayuBadgeStyle(_ name: String) -> AyuBadgeStyle {
     case "SparklingAppBadge":
         return AyuBadgeStyle(colors: [ayuBadgeColor(0.08, 0.08, 0.40), ayuBadgeColor(0.20, 0.18, 0.72), ayuBadgeColor(0.08, 0.08, 0.40)], foreground: ayuBadgeColor(0.56, 0.58, 1), secondary: ayuBadgeColor(0.82, 0.82, 1), text: .white, watermark: 0, dots: [ayuBadgeColor(1, 1, 1, 0.85), ayuBadgeColor(0.75, 0.80, 1, 0.8)], dotRadius: 0.3 ... 0.8, dotCount: 30, glow: ayuBadgeColor(0.55, 0.55, 1, 0.35))
     default:
-        let color: UIColor
+        let colors: [UIColor]
         switch AyuGramIconSettings.selectedName ?? UIApplication.shared.alternateIconName {
-        case "AyuRed": color = ayuBadgeColor(0.91, 0.15, 0.17)
-        case "AyuPurple": color = ayuBadgeColor(0.50, 0.25, 0.96)
-        default: color = ayuBadgeColor(0.19, 0.15, 0.28)
+        case "AyuRed": colors = [ayuBadgeColor(0.91, 0.15, 0.17), ayuBadgeColor(0.65, 0.08, 0.25)]
+        case "AyuPurple": colors = [ayuBadgeColor(0.50, 0.25, 0.96), ayuBadgeColor(0.28, 0.16, 0.72)]
+        default: colors = [ayuBadgeColor(0.05, 0.34, 0.32), ayuBadgeColor(0.07, 0.20, 0.42)]
         }
-        return AyuBadgeStyle(colors: [color, color], foreground: .white, secondary: ayuBadgeColor(0.83, 0.73, 1), text: .white, watermark: 0.2, dots: [], dotRadius: 0 ... 0, dotCount: 0, glow: nil)
+        return AyuBadgeStyle(colors: colors, foreground: .white, secondary: ayuBadgeColor(0.48, 0.95, 0.84), text: .white, watermark: 0.18, dots: [], dotRadius: 0 ... 0, dotCount: 0, glow: ayuBadgeColor(0.45, 1.0, 0.88, 0.20))
     }
 }
 
@@ -120,7 +120,10 @@ public func ayuGramAppBadgeImage(style: String, scale: CGFloat) -> UIImage {
         return image
     }
     let style = ayuBadgeStyle(style)
-    let base = CGSize(width: 108, height: 23)
+    let attributes: [NSAttributedString.Key: Any] = [.font: UIFont.systemFont(ofSize: 13, weight: .semibold), .foregroundColor: style.text]
+    let text = "OGLUGRAM" as NSString
+    let textSize = text.size(withAttributes: attributes)
+    let base = CGSize(width: max(108, ceil(28 + textSize.width + 8)), height: 23)
     let format = UIGraphicsImageRendererFormat.preferred()
     if scale > 0 {
         format.scale = scale
@@ -153,9 +156,6 @@ public func ayuGramAppBadgeImage(style: String, scale: CGFloat) -> UIImage {
         }
         context.restoreGState()
         ayuPlane(CGRect(x: 7, y: 3, width: 17, height: 17), foreground: style.foreground, secondary: style.secondary)
-        let attributes: [NSAttributedString.Key: Any] = [.font: UIFont.systemFont(ofSize: 13, weight: .semibold), .foregroundColor: style.text]
-        let text = "AYUGRAM" as NSString
-        let textSize = text.size(withAttributes: attributes)
         text.draw(at: CGPoint(x: 28, y: (base.height - textSize.height) / 2), withAttributes: attributes)
     }
 }

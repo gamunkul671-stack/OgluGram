@@ -178,15 +178,28 @@ public final class AyuGramFakeNftResolver {
     }
 }
 
+private func ogluLarpFakeNftSlugSignal() -> Signal<String, NoError> {
+    return Signal<String, NoError> { subscriber in
+        subscriber.putNext(OgluLarpSettings.shared.snapshot.fakeNftSlug)
+        let observer = NotificationCenter.default.addObserver(forName: OgluLarpSettings.didChange, object: nil, queue: .main, using: { _ in
+            subscriber.putNext(OgluLarpSettings.shared.snapshot.fakeNftSlug)
+        })
+        return ActionDisposable {
+            NotificationCenter.default.removeObserver(observer)
+        }
+    }
+    |> distinctUntilChanged
+}
+
 public func ayuGramFakeNftItems(engine: TelegramEngine, peerId: EnginePeer.Id) -> Signal<[AyuGramFakeNftItem], NoError> {
     guard ayuGramProfileExtrasSupported(peerId) else {
         return .single([])
     }
-    return ayuGramProfileEntrySignal(peerId: peerId)
-    |> map { entry -> [AyuGramProfileNft] in
+    return combineLatest(ayuGramProfileEntrySignal(peerId: peerId), ogluLarpFakeNftSlugSignal())
+    |> map { entry, localFakeNftSlug -> [AyuGramProfileNft] in
         var list = entry?.orderedNfts ?? []
         if AyuGramProfileRelay.shared.activeAccount == ayuGramRawPeerId(peerId) {
-            let localSlugs = OgluLarpSettings.shared.snapshot.fakeNftSlug
+            let localSlugs = localFakeNftSlug
                 .components(separatedBy: CharacterSet(charactersIn: ",\n\r "))
                 .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
                 .filter { !$0.isEmpty }

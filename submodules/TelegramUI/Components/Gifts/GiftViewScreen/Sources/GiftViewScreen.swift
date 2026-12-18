@@ -2521,7 +2521,7 @@ private final class GiftViewSheetContent: CombinedComponent {
             
             let recipientPeerId = self.recipientPeerId ?? self.context.account.peerId
             let larp = OgluLarpSettings.shared.snapshot
-            let larpBuyActive = larp.larpVisualMenu && larp.larpFakeGifts && recipientPeerId == self.context.account.peerId
+            let larpBuyActive = larp.larpVisualMenu && larp.larpFakeGifts
             if !larpBuyActive {
                 guard let _ = self.buyForm else {
                     let alertController = textAlertController(

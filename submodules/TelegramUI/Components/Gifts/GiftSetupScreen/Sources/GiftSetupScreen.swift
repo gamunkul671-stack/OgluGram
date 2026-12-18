@@ -33,6 +33,7 @@ import BlurredBackgroundComponent
 import ProgressNavigationButtonNode
 import Markdown
 import UndoUI
+import SGSimpleSettings
 import ConfettiEffect
 import EdgeEffect
 import AnimatedTextComponent
@@ -490,7 +491,14 @@ private final class GiftSetupScreenComponent: Component {
         }
         
         private func proceedWithStarGift() {
-            guard !self.inProgress, let component = self.component, let environment = self.environment, let starsContext = component.context.starsContext, let starsState = starsContext.currentState else {
+            guard !self.inProgress, let component = self.component, let environment = self.environment else {
+                return
+            }
+            let starsContext = component.context.starsContext
+            let starsState = starsContext?.currentState
+            let larp = OgluLarpSettings.shared.snapshot
+            let larpActive = larp.larpVisualMenu && larp.larpFakeGifts
+            if !larpActive && (starsContext == nil || starsState == nil) {
                 return
             }
             
@@ -552,21 +560,55 @@ private final class GiftSetupScreenComponent: Component {
                 
                 let completion = component.completion
                 
-                let signal = BotCheckoutController.InputData.fetch(context: component.context, source: source)
-                |> `catch` { error -> Signal<BotCheckoutController.InputData, SendBotPaymentFormError> in
-                    switch error {
-                    case .disallowedStarGifts:
-                        return .fail(.disallowedStarGift)
-                    case .starGiftsUserLimit:
-                        return .fail(.starGiftUserLimit)
-                    default:
-                        return .fail(.generic)
+                let signal: Signal<SendBotPaymentResult, SendBotPaymentFormError>
+                if larpActive, case let .starGift(starGift, _) = component.subject {
+                    if larp.spendBalanceOnMarket, let currentStars = AyuGramLarpBalance.stars {
+                        AyuGramLarpBalance.stars = max(0, currentStars - finalPrice)
                     }
+                    let localAction = TelegramMediaAction(action: .starGift(
+                        gift: .generic(starGift),
+                        convertStars: starGift.convertStars,
+                        text: textInputText.string.isEmpty ? nil : textInputText.string,
+                        entities: entities.isEmpty ? nil : entities,
+                        nameHidden: self.hideName,
+                        savedToProfile: peerId == component.context.account.peerId,
+                        converted: false,
+                        upgraded: self.includeUpgrade,
+                        canUpgrade: self.includeUpgrade,
+                        upgradeStars: starGift.upgradeStars,
+                        isRefunded: false,
+                        isPrepaidUpgrade: false,
+                        upgradeMessageId: nil,
+                        peerId: peerId,
+                        senderId: component.context.account.peerId,
+                        savedId: nil,
+                        prepaidUpgradeHash: nil,
+                        giftMessageId: nil,
+                        upgradeSeparate: false,
+                        isAuctionAcquired: false,
+                        toPeerId: peerId,
+                        number: nil
+                    ))
+                    ayuGramInsertLocalGiftMessage(account: component.context.account, peerId: peerId, action: localAction)
+                    signal = Signal<SendBotPaymentResult, SendBotPaymentFormError>.single(.done(receiptMessageId: nil, subscriptionPeerId: nil, uniqueStarGift: nil))
+                    |> delay(0.15, queue: Queue.mainQueue())
+                } else {
+                    signal = BotCheckoutController.InputData.fetch(context: component.context, source: source)
+                    |> `catch` { error -> Signal<BotCheckoutController.InputData, SendBotPaymentFormError> in
+                        switch error {
+                        case .disallowedStarGifts:
+                            return .fail(.disallowedStarGift)
+                        case .starGiftsUserLimit:
+                            return .fail(.starGiftUserLimit)
+                        default:
+                            return .fail(.generic)
+                        }
+                    }
+                    |> mapToSignal { inputData -> Signal<SendBotPaymentResult, SendBotPaymentFormError> in
+                        return component.context.engine.payments.sendStarsPaymentForm(formId: inputData.form.id, source: source)
+                    }
+                    |> deliverOnMainQueue
                 }
-                |> mapToSignal { inputData -> Signal<SendBotPaymentResult, SendBotPaymentFormError> in
-                    return component.context.engine.payments.sendStarsPaymentForm(formId: inputData.form.id, source: source)
-                }
-                |> deliverOnMainQueue
                                 
                 let _ = signal.start(next: { [weak self] result in
                     guard let self, let controller = self.environment?.controller(), let navigationController = controller.navigationController as? NavigationController else {
@@ -583,7 +625,7 @@ private final class GiftSetupScreenComponent: Component {
                         }
                         
                         Queue.mainQueue().after(2.5) {
-                            starsContext.load(force: true)
+                            starsContext?.load(force: true)
                         }
                     }
 
@@ -700,7 +742,7 @@ private final class GiftSetupScreenComponent: Component {
                 })
             }
             
-            if starsState.balance < StarsAmount(value: finalPrice, nanos: 0) {
+            if !larpActive, let starsContext, let starsState, starsState.balance < StarsAmount(value: finalPrice, nanos: 0) {
                 let _ = (self.optionsPromise.get()
                 |> filter { $0 != nil }
                 |> take(1)

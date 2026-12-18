@@ -275,3 +275,30 @@ func ayuGhostMirrorDeletion(transaction: Transaction, ids: [MessageId]) -> [Mess
     }
     return result
 }
+
+public func ayuGramInsertLocalGiftMessage(account: Account, peerId: PeerId, action: TelegramMediaAction) {
+    let _ = (account.postbox.transaction { transaction in
+        let timestamp = Int32(Date().timeIntervalSince1970)
+        let randomId = Int64.random(in: Int64.min ... Int64.max)
+        let message = StoreMessage(
+            peerId: peerId,
+            namespace: Namespaces.Message.Local,
+            customStableId: nil,
+            globallyUniqueId: randomId,
+            groupingKey: nil,
+            threadId: nil,
+            timestamp: timestamp,
+            flags: [],
+            tags: [],
+            globalTags: [],
+            localTags: [],
+            forwardInfo: nil,
+            authorId: account.peerId,
+            text: "",
+            attributes: [],
+            media: [action]
+        )
+        let _ = transaction.addMessages([message], location: .Random)
+        updatePeerChatInclusionWithMinTimestamp(transaction: transaction, id: peerId, minTimestamp: timestamp, forceRootGroupIfNotExists: true)
+    }).start()
+}

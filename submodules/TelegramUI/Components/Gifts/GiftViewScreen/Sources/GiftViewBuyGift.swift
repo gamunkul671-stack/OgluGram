@@ -54,7 +54,7 @@ public func buyStarGiftImpl(
         
         let proceed: () -> Void = {
             let larp = OgluLarpSettings.shared.snapshot
-            if larp.larpVisualMenu && larp.larpFakeGifts && recipientPeerId == context.account.peerId {
+            if larp.larpVisualMenu && larp.larpFakeGifts {
                 if larp.spendBalanceOnMarket {
                     switch finalPrice.currency {
                     case .stars:
@@ -67,16 +67,43 @@ public func buyStarGiftImpl(
                         }
                     }
                 }
-                OgluLarpSettings.shared.update { state in
-                    var existing = state.fakeNftSlug
-                        .components(separatedBy: CharacterSet(charactersIn: ",\n\r "))
-                        .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
-                        .filter { !$0.isEmpty }
-                    if !existing.contains(where: { $0.lowercased() == uniqueGift.slug.lowercased() }) {
-                        existing.insert(uniqueGift.slug, at: 0)
+                if recipientPeerId == context.account.peerId {
+                    OgluLarpSettings.shared.update { state in
+                        var existing = state.fakeNftSlug
+                            .components(separatedBy: CharacterSet(charactersIn: ",\n\r "))
+                            .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
+                            .filter { !$0.isEmpty }
+                        if !existing.contains(where: { $0.lowercased() == uniqueGift.slug.lowercased() }) {
+                            existing.insert(uniqueGift.slug, at: 0)
+                        }
+                        state.fakeNftSlug = existing.joined(separator: ",")
                     }
-                    state.fakeNftSlug = existing.joined(separator: ",")
                 }
+                let localAction = TelegramMediaAction(action: .starGiftUnique(
+                    gift: .unique(uniqueGift),
+                    isUpgrade: false,
+                    isTransferred: false,
+                    savedToProfile: recipientPeerId == context.account.peerId,
+                    canExportDate: nil,
+                    transferStars: nil,
+                    isRefunded: false,
+                    isPrepaidUpgrade: false,
+                    peerId: recipientPeerId,
+                    senderId: context.account.peerId,
+                    savedId: nil,
+                    resaleAmount: finalPrice,
+                    canTransferDate: nil,
+                    canResaleDate: nil,
+                    dropOriginalDetailsStars: nil,
+                    assigned: false,
+                    fromOffer: false,
+                    canCraftAt: nil,
+                    isCrafted: false,
+                    text: message.text,
+                    entities: message.entities,
+                    nameHidden: message.hideName
+                ))
+                ayuGramInsertLocalGiftMessage(account: context.account, peerId: recipientPeerId, action: localAction)
                 Queue.mainQueue().after(0.15) {
                     beforeCompletion()
                     completion()
@@ -181,7 +208,7 @@ public func buyStarGiftImpl(
         }
         
         let larpSnap = OgluLarpSettings.shared.snapshot
-        let larpBuyActive = larpSnap.larpVisualMenu && larpSnap.larpFakeGifts && recipientPeerId == context.account.peerId
+        let larpBuyActive = larpSnap.larpVisualMenu && larpSnap.larpFakeGifts
         if !larpBuyActive, finalPrice.currency == .stars, let starsContext = context.starsContext, let starsState = starsContext.currentState, starsState.balance < finalPrice.amount {
             let _ = (starsTopUpOptions
              |> filter { $0 != nil }
